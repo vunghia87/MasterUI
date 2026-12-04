@@ -4,7 +4,9 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
-.pr-summary/
+# Artifact agent local (PR summary HTML, …) — chỉ giữ marker thư mục
+.internal/**
+!.internal/.gitkeep
 .env
 .env.*
 !.env.example

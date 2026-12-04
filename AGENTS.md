@@ -98,21 +98,21 @@ Không sửa nội dung skill ngoài trong `.agents/skills/` (sẽ lệch hash t
 
 Skill `base-*` dùng chung cho mọi dự án; giá trị riêng của MasterUI khai báo ở đây. Skill `masterui-*` là skill nội bộ, chỉ dùng cho dự án này.
 
-| Khoá | Giá trị |
-|------|---------|
-| `base-branch` | `main` |
-| `branch-pattern` | `<feat\|fix\|chore\|docs>/<scope>-<desc>` |
-| `commit` | Conventional Commits, tiếng Anh |
-| `verify` | `npm run typecheck && npm run lint && npm run test` |
-| `e2e` | `npm run test:e2e` |
-| `e2e-dir` | `tests/` |
-| `preview-routes` | `/<type>/<name>`, từng trạng thái ở `/<type>/<name>/<state>` (xem [docs/architecture.md](docs/architecture.md)) |
-| `pr-language` | tiếng Việt |
-| `review-checklist` | [docs/review-checklist.md](docs/review-checklist.md) |
-| `spec-dirs` | `docs/specs`, `docs/plans` |
-| `artifact-dir` | `docs/artifacts` |
-| `pr-summary-dir` | `.pr-summary/` (đã gitignore) |
-| `diagram-skin` | skin mặc định của `diagram-design` (đã chọn giữ nguyên), `Font source: system` |
+| Khoá               | Giá trị                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `base-branch`      | `main`                                                                                                          |
+| `branch-pattern`   | `<feat\|fix\|chore\|docs>/<scope>-<desc>`                                                                       |
+| `commit`           | Conventional Commits, tiếng Anh                                                                                 |
+| `verify`           | `npm run typecheck && npm run lint && npm run test`                                                             |
+| `e2e`              | `npm run test:e2e`                                                                                              |
+| `e2e-dir`          | `tests/`                                                                                                        |
+| `preview-routes`   | `/<type>/<name>`, từng trạng thái ở `/<type>/<name>/<state>` (xem [docs/architecture.md](docs/architecture.md)) |
+| `pr-language`      | tiếng Việt                                                                                                      |
+| `review-checklist` | [docs/review-checklist.md](docs/review-checklist.md)                                                            |
+| `spec-dirs`        | `docs/specs`, `docs/plans`                                                                                      |
+| `artifact-dir`     | `docs/artifacts`                                                                                                |
+| `pr-summary-dir`   | `.internal/pr-summary/` (gitignore `.internal/*`, giữ `.internal/.gitkeep`)                                     |
+| `diagram-skin`     | skin mặc định của `diagram-design` (đã chọn giữ nguyên), `Font source: system`                                  |
 
 ## 7. Definition of Done
 

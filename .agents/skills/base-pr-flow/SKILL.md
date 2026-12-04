@@ -26,7 +26,7 @@ description: Quy trình git dùng chung cho mọi dự án - tạo branch, commi
 - [ ] 3. Làm việc, commit nhỏ theo Conventional Commits
 - [ ] 4. Verify: chạy lệnh `verify` (+ `e2e` nếu đổi UI hoặc luồng người dùng)
 - [ ] 5. Self-review: skill base-pr-review
-- [ ] 6. (Tuỳ chọn) Tóm tắt trực quan: skill base-summary-pr, đính kèm ảnh vào mục Evidence
+- [ ] 6. (Tuỳ chọn) Tóm tắt trực quan: skill `base-summary-pr` → HTML trong `pr-summary-dir` (`.internal/pr-summary/`), đính kèm link/file HTML vào mục Evidence
 - [ ] 7. git push -u origin HEAD
 - [ ] 8. Mở PR: gh pr create --base <base-branch> (body theo template bên dưới, viết bằng pr-language)
 - [ ] 9. Theo dõi CI: gh pr checks --watch; fail thì đọc log (gh run view --log-failed), sửa, push lại
