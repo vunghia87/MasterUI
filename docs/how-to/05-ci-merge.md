@@ -2,20 +2,18 @@
 
 ## Hiện trạng
 
-Repo **chưa có** `.github/workflows/` và PR template; [Phase 3](../plans/phase-3-ci.md) đang ở trạng thái Draft. Cho tới khi Phase 3 xong:
+Đã có `.github/workflows/` (`ci.yml`, `e2e.yml`), PR template và issue template ([Phase 3](../plans/phase-3-ci.md)). Còn hai việc người phải làm: bật branch protection cho `main` (xem [00-setup.md](00-setup.md)) và mở một PR thử để xác nhận các check chặn được merge. Cho tới khi bật branch protection, GitHub vẫn cho merge khi CI đỏ, nên người review phải tự nhìn kết quả check trước khi bấm merge.
 
-- Cổng chất lượng là **verify local** do agent chạy và dán kết quả vào PR (xem [03-test.md](03-test.md)).
-- Người review tự kiểm tra kết quả verify trong mục Evidence của PR trước khi merge.
+## Các workflow
 
-Làm Phase 3 theo đúng quy trình như mọi tính năng: "Thực thi plan docs/plans/phase-3-ci.md" (cần duyệt plan trước).
+| Workflow (job)          | Chạy khi                        | Việc                                                                                                         |
+| ----------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `ci.yml` (`ci`)         | Push mọi branch, mở/cập nhật PR | `npm ci`, typecheck, lint, unit test, test hook + frontmatter skill, build                                   |
+| `ci.yml` (`commitlint`) | Mở/cập nhật PR                  | Kiểm tra Conventional Commits cho từng commit và tiêu đề PR (tiêu đề PR thành commit trên `main` khi squash) |
+| `e2e.yml` (`e2e`)       | PR vào `main`                   | Playwright Chromium; luôn upload `playwright-report`, upload `test-results` (ảnh, video, trace) khi fail     |
+| Bugbot (tuỳ chọn)       | PR                              | Bật trong dashboard Cursor, không cần workflow                                                               |
 
-## Khi đã có CI (sau Phase 3)
-
-| Workflow                   | Chạy khi                        | Việc                                                        |
-| -------------------------- | ------------------------------- | ----------------------------------------------------------- |
-| `ci.yml`                   | Push mọi branch, mở/cập nhật PR | install, typecheck, lint, unit test, build                  |
-| `e2e.yml`                  | PR vào `main`                   | Playwright + upload `playwright-report` (screenshot, video) |
-| `pr-review.yml` (tuỳ chọn) | PR                              | AI review (Bugbot hoặc Codex)                               |
+Sửa tiêu đề PR sau khi mở sẽ **không** chạy lại `commitlint`; push thêm một commit hoặc re-run job để kiểm tra lại.
 
 ### Ai làm gì
 

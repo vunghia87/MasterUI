@@ -32,8 +32,8 @@ Skill `subagent-driven-development` chạy script bằng `bash`. Trên Windows, 
 
 ## Việc người làm trên GitHub (một lần, sau khi có CI)
 
-Khi Phase 3 (CI) xong, vào **Settings > Branches** của repo, thêm rule cho `main`:
+Sau khi `.github/workflows/` đã lên `main` và chạy ít nhất một lần (để GitHub biết tên check), vào **Settings > Branches** của repo, thêm rule cho `main`:
 
 - Bắt buộc PR, ít nhất 1 approval, branch phải cập nhật với `main`.
-- Bắt buộc các check `ci`, `e2e` xanh.
+- Bắt buộc các check `ci`, `commitlint`, `e2e` xanh.
 - Cấm force push và xoá branch.
