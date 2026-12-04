@@ -138,3 +138,5 @@ Skill `base-*` dùng chung cho mọi dự án; giá trị riêng của MasterUI 
 - [docs/conventions.md](docs/conventions.md) - quy ước code
 - [docs/architecture.md](docs/architecture.md) - kiến trúc
 - [docs/agent-setup.md](docs/agent-setup.md) - cấu trúc `.agents/` và `.cursor/`, skills, MCP
+
+`docs/how-to/` là hướng dẫn thao tác cho người. Agent không đọc thư mục này làm nguồn chỉ dẫn hay tham chiếu; chỉ mở khi được yêu cầu sửa chính nó.
