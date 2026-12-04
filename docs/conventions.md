@@ -6,14 +6,14 @@
 
 ## Đặt tên
 
-| Loại | Quy ước | Ví dụ |
-|------|---------|-------|
-| File component | kebab-case `.tsx` | `tag-input.tsx` |
-| Tên component | PascalCase | `TagInput` |
-| Hook | camelCase, tiền tố `use` | `useMailbox` |
-| Thư mục block/template | kebab-case | `blocks/pricing-section/` |
-| Mock | `mocks/<domain>/<resource>.json` | `mocks/mail/inbox.json` |
-| Type props | `<Component>Props` | `TagInputProps` |
+| Loại                   | Quy ước                          | Ví dụ                     |
+| ---------------------- | -------------------------------- | ------------------------- |
+| File component         | kebab-case `.tsx`                | `tag-input.tsx`           |
+| Tên component          | PascalCase                       | `TagInput`                |
+| Hook                   | camelCase, tiền tố `use`         | `useMailbox`              |
+| Thư mục block/template | kebab-case                       | `blocks/pricing-section/` |
+| Mock                   | `mocks/<domain>/<resource>.json` | `mocks/mail/inbox.json`   |
+| Type props             | `<Component>Props`               | `TagInputProps`           |
 
 ## Cấu trúc một block / template
 
@@ -36,7 +36,7 @@ src/templates/kanban/
 
 ## Base UI + shadcn
 
-- Phần tương tác (Dialog, Popover, Menu, Select, Tabs, Tooltip...) dùng primitive `@base-ui-components/react`.
+- Phần tương tác (Dialog, Popover, Menu, Select, Tabs, Tooltip...) dùng primitive `@base-ui/react`.
 - Không thêm dependency `@radix-ui/*`.
 - Component shadcn sinh ra nằm ở `src/components/ui/`. Không sửa trực tiếp; muốn mở rộng thì bọc trong `src/components/ext/`.
 - Dùng `cn()` từ `src/lib/utils.ts` để gộp class.
@@ -45,7 +45,7 @@ src/templates/kanban/
 ```tsx
 // Tốt: bọc lại, giữ API gốc
 export function ConfirmDialog({ onConfirm, ...props }: ConfirmDialogProps) {
-  return <Dialog {...props}>...</Dialog>;
+  return <Dialog {...props}>...</Dialog>
 }
 ```
 

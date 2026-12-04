@@ -16,15 +16,15 @@ Mục tiêu là cài được dễ dàng sang các dự án khác.
 
 ## 2. Stack
 
-| Lớp | Lựa chọn |
-|-----|----------|
-| Ngôn ngữ | TypeScript (strict) |
-| UI runtime | React 19 + [Base UI](https://base-ui.com) (`@base-ui-components/react`) |
-| Styling | Tailwind CSS v4 + CSS variables theo token của shadcn |
-| Build/dev | Vite (khởi tạo bằng `npx shadcn@latest`) |
-| Package manager | npm / npx (không bắt buộc pnpm) |
-| Test | Vitest (unit) + Playwright (e2e, screenshot, video evidence) |
-| CI | GitHub Actions |
+| Lớp             | Lựa chọn                                                     |
+| --------------- | ------------------------------------------------------------ |
+| Ngôn ngữ        | TypeScript (strict)                                          |
+| UI runtime      | React 19 + [Base UI](https://base-ui.com) (`@base-ui/react`) |
+| Styling         | Tailwind CSS v4 + CSS variables theo token của shadcn        |
+| Build/dev       | Vite (khởi tạo bằng `npx shadcn@latest`)                     |
+| Package manager | npm / npx (không bắt buộc pnpm)                              |
+| Test            | Vitest (unit) + Playwright (e2e, screenshot, video evidence) |
+| CI              | GitHub Actions                                               |
 
 ## 3. Lệnh thường dùng
 
@@ -80,10 +80,10 @@ Chi tiết xem [docs/workflow.md](docs/workflow.md).
 
 **Đường dẫn lưu tài liệu của các skill ngoài**: một số skill (ví dụ superpowers `brainstorming`, `writing-plans`) mặc định lưu vào `docs/superpowers/...`. Trong dự án này luôn lưu theo quy ước bên dưới, đồng thời viết bằng tiếng Việt:
 
-| Skill gợi ý | Dùng đường dẫn |
-|-------------|----------------|
+| Skill gợi ý                                       | Dùng đường dẫn                                         |
+| ------------------------------------------------- | ------------------------------------------------------ |
 | `docs/superpowers/specs/<date>-<topic>-design.md` | `docs/specs/<components\|blocks\|templates>/<name>.md` |
-| `docs/superpowers/plans/<date>-<feature>.md` | `docs/plans/<yyyy-mm-dd>-<name>.md` |
+| `docs/superpowers/plans/<date>-<feature>.md`      | `docs/plans/<yyyy-mm-dd>-<name>.md`                    |
 
 Không sửa nội dung skill ngoài trong `.agents/skills/` (sẽ lệch hash trong `skills-lock.json`); muốn ghi đè hành vi thì ghi vào file này. Ngoại lệ duy nhất: `diagram-design/references/style-guide.md` (file cấu hình skin do skill thiết kế để chỉnh).
 

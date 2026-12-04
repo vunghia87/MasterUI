@@ -10,7 +10,7 @@ alwaysApply: true
 - Quy trình: Spec -> Plan (+ artifact review) -> chờ duyệt -> Code -> Verify -> PR. Không code tính năng mới khi chưa có spec/plan được duyệt.
 - Dev bằng npx/npm + TypeScript, review trên app preview (`npm run dev`).
 - KHÔNG đóng gói build tĩnh (dist js/css, demo html, `MasterUI.mount`) khi người dùng chưa yêu cầu rõ; khi được yêu cầu thì dùng skill `masterui-package-static`.
-- Primitive tương tác dùng Base UI (`@base-ui-components/react`), không dùng `@radix-ui/*`.
+- Primitive tương tác dùng Base UI (`@base-ui/react`), không dùng `@radix-ui/*`.
 - Không push thẳng `main`, không force push branch dùng chung.
 - Skills dự án ở `.agents/skills/` (Cursor đọc trực tiếp). Skill dùng chung mọi dự án có tiền tố `base-` (giá trị riêng khai báo ở mục "Cấu hình skill base-*" trong `AGENTS.md`); skill nội bộ của MasterUI có tiền tố `masterui-`; skill ngoài quản lý bằng `npx skills` + `skills-lock.json`, không sửa tay.
 - Superpowers lưu spec/plan vào `docs/specs` và `docs/plans` (không dùng `docs/superpowers/`), viết tiếng Việt.

@@ -43,7 +43,7 @@ export function TagInput({ className, size, value, onValueChange, ...props }: Ta
 
 ## Quy tắc
 
-- Phần tương tác dùng primitive `@base-ui-components/react` (hoặc component shadcn bản Base UI trong `components/ui`).
+- Phần tương tác dùng primitive `@base-ui/react` (hoặc component shadcn bản Base UI trong `components/ui`).
 - Không sửa `src/components/ui/*`; cần thay đổi thì bọc lại.
 - Hỗ trợ controlled (`value` + `onValueChange`), thêm `defaultValue` nếu hợp lý.
 - Preview tối thiểu: default, disabled, error/invalid, dark mode.
