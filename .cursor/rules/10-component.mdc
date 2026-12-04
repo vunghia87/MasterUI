@@ -1,0 +1,23 @@
+---
+description: Quy ước cho component mở rộng và component shadcn
+globs: src/components/**
+alwaysApply: false
+---
+
+# Components
+
+- `src/components/ui/` là code do shadcn sinh ra: không sửa trực tiếp, chỉ thêm bằng `npx shadcn@latest add <name>`.
+- Component mở rộng nằm ở `src/components/ext/<name>.tsx` (kebab-case), export PascalCase.
+- Props: `export interface <Name>Props extends React.ComponentProps<'div'>` khi phù hợp; luôn nhận `className` và gộp bằng `cn()`.
+- Biến thể dùng `cva`. Màu dùng token (`bg-primary`, `text-muted-foreground`), không dùng hex.
+- Có `focus-visible` ring, `aria-label` cho icon button.
+- Mỗi component mới phải có preview trong `src/preview/registry.ts` và cập nhật `docs/catalog.md`.
+
+```tsx
+// Tốt
+export function TagInput({ className, ...props }: TagInputProps) {
+  return <div className={cn('flex flex-wrap gap-1', className)} {...props} />;
+}
+```
+
+Chi tiết: skill `masterui-new-component`, `docs/conventions.md`.

@@ -1,0 +1,15 @@
+---
+description: Quy ước mock API và fetcher
+globs: mocks/**,src/lib/fetcher*
+alwaysApply: false
+---
+
+# Mock API
+
+- Mock nằm ở `mocks/<domain>/<resource>.json`, path REST `/mail/messages` map sang `mocks/mail/messages.json`.
+- Dữ liệu mock phải thực tế (tên, ngày ISO 8601, id dạng string), đủ để thấy được phân trang và trạng thái rỗng.
+- `fetcher` hỗ trợ `VITE_API_MODE=mock|real`, `VITE_API_BASE_URL`, giả lập độ trễ và lỗi (ví dụ query `?__error=500`).
+- Shape của mock phải khớp với type trong `types.ts` của template/block dùng nó.
+- Thêm hoặc đổi endpoint thì cập nhật bảng Mock API trong spec tương ứng.
+
+Chi tiết: skill `masterui-mock-api`.

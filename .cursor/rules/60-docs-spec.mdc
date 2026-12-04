@@ -1,0 +1,15 @@
+---
+description: Quy ước viết spec, plan, ADR và artifact trong docs/
+globs: docs/**
+alwaysApply: false
+---
+
+# Tài liệu
+
+- Viết tiếng Việt, ngắn gọn; tên file kebab-case tiếng Anh.
+- Spec: copy `docs/specs/_template.md` -> `docs/specs/<components|blocks|templates>/<name>.md`.
+- Plan: copy `docs/plans/_template.md` -> `docs/plans/<yyyy-mm-dd>-<name>.md`.
+- ADR: `docs/adr/NNNN-<slug>.md` theo `docs/adr/_template.md`.
+- Sơ đồ dùng mermaid; không đặt màu/style trong mermaid.
+- Artifact review là Cursor Canvas: bản gốc `docs/artifacts/<name>.canvas.tsx`, chạy `node .agents/scripts/publish-canvas.mjs` để hiện trong Cursor desktop. Markdown vẫn là nguồn chuẩn.
+- Cập nhật `docs/catalog.md` khi trạng thái item thay đổi.

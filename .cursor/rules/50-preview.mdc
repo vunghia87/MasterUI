@@ -1,0 +1,13 @@
+---
+description: Quy ước app preview dùng để review UI
+globs: src/preview/**,src/**/*.preview.tsx
+alwaysApply: false
+---
+
+# App preview
+
+- Mọi item đăng ký trong `src/preview/registry.ts`: `{ type, name, title, load: () => import(...) }`.
+- File `<name>.preview.tsx` export danh sách biến thể: default, loading, empty, error, disabled/readOnly.
+- Route: `/<type>/<name>` và `/<type>/<name>/<variant>` để Playwright chụp ảnh từng trạng thái.
+- Mỗi phần tử gốc của biến thể có `data-testid="preview-<name>-<variant>"`.
+- App preview có nút chuyển light/dark và chọn viewport.

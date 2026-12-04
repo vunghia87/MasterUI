@@ -1,0 +1,16 @@
+---
+description: Quy ước cho app-template (mailbox, kanban, code-editor...)
+globs: src/templates/**
+alwaysApply: false
+---
+
+# App templates
+
+- Cấu trúc: `index.ts`, `<name>.tsx`, `components/`, `hooks/`, `types.ts`, `<name>.preview.tsx`, `<name>.test.tsx`.
+- Dữ liệu chỉ lấy qua hook trong `hooks/` -> `src/lib/fetcher.ts`. Không gọi `fetch` trực tiếp.
+- Bắt buộc xử lý đủ trạng thái: loading (skeleton), empty, error (có nút thử lại).
+- Không import chéo giữa các template; phần dùng chung thì đưa xuống `blocks/` hoặc `components/ext/`.
+- Thao tác ghi (move, save, send) dùng optimistic update và rollback khi lỗi.
+- Template phải tự chứa: chạy được chỉ với props + mock, không phụ thuộc router của app host.
+
+Spec: `docs/specs/templates/<name>.md`. Chi tiết: skill `masterui-new-template`.

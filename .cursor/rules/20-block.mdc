@@ -1,0 +1,15 @@
+---
+description: Quy ước cho block mở rộng
+globs: src/blocks/**
+alwaysApply: false
+---
+
+# Blocks
+
+- Mỗi block là một thư mục `src/blocks/<name>/` với `index.ts`, `<name>.tsx`, `<name>.preview.tsx`.
+- Block chỉ import từ `components/ui`, `components/ext`, `lib`. Không import từ `templates`.
+- Block lấy từ shadcn.io: nếu dùng Radix thì chuyển sang Base UI trước khi đưa vào; ghi nguồn tham khảo trong spec.
+- Nội dung (text, ảnh, danh sách) truyền qua props, có giá trị mặc định để demo.
+- Responsive: kiểm tra ở 375px, 768px, 1280px.
+
+Chi tiết: skill `masterui-new-block`.
