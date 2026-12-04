@@ -16,7 +16,7 @@ Khởi tạo project Vite + React + TypeScript + Tailwind v4 + shadcn (Base UI),
 - [ ] 5. Dựng `src/preview/`: layout sidebar + `registry.ts` + route `/<type>/<name>`, chuyển theme light/dark.
 - [ ] 6. `src/lib/fetcher.ts` + `mocks/`: chế độ mock/real, giả lập độ trễ và lỗi.
 - [ ] 7. Làm mẫu: 1 component ext, 1 block, template `kanban`; mỗi mục có route preview.
-- [ ] 8. Chạy `npx shadcn@latest mcp init --client cursor` để xác nhận MCP shadcn.
+- [x] 8. Chạy `npx shadcn@latest mcp init --client cursor`; giữ `context7` + `playwright` trong `.cursor/mcp.json`; mirror `.codex/config.toml`; `node .agents/verify-mcp.mjs`.
 - [ ] 9. Cập nhật `docs/catalog.md`.
 
 ## Kiểm chứng
