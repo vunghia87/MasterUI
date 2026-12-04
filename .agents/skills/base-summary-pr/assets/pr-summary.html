@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="[lang]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[PR title] · PR summary</title>
+  <!-- Self-contained: system fonts only, no network requests. Tokens follow diagram-design/references/style-guide.md. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5;
+      --paper-2: #ececec;
+      --card: #ffffff;
+      --ink: #2d3142;
+      --muted: #4f5d75;
+      --soft: #5a6580;
+      --rule: rgba(45, 49, 66, 0.12);
+      --rule-solid: #bfc0c0;
+      --accent: #bf4520;
+      --accent-tint: rgba(191, 69, 32, 0.08);
+      --link: #2e5aa8;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #2d3142;
+        --paper-2: #393e53;
+        --card: #33384b;
+        --ink: #f5f5f5;
+        --muted: #bfc0c0;
+        --soft: #949eb2;
+        --rule: rgba(245, 245, 245, 0.12);
+        --rule-solid: rgba(191, 192, 192, 0.25);
+        --accent: #f08a59;
+        --accent-tint: rgba(240, 138, 89, 0.10);
+        --link: #739fdf;
+      }
+    }
+
+    body { font-family: var(--font-sans); background: var(--paper); color: var(--ink); line-height: 1.55; }
+    .page { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; display: flex; flex-direction: column; gap: 2.5rem; }
+    section { display: flex; flex-direction: column; gap: 1rem; }
+
+    .eyebrow { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 2.6vw + 1rem, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: 1.05rem; font-weight: 600; }
+    p, li, td, th { font-size: 0.95rem; }
+    code, .mono { font-family: var(--font-mono); font-size: 0.85em; }
+    a { color: var(--link); }
+
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; color: var(--muted); font-size: 0.9rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.5rem; border: 1px solid var(--rule-solid); border-radius: 4px; color: var(--ink); background: var(--card); }
+    .chip[data-tone="focus"] { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+    .chip[data-tone="quiet"] { color: var(--muted); }
+
+    .tldr { font-family: var(--font-serif); font-size: clamp(1.25rem, 1.4vw + 0.8rem, 1.6rem); line-height: 1.35; max-width: 60ch; }
+    .focus-grid { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 0.75rem; }
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .card .eyebrow { font-size: 0.62rem; }
+    .card[data-tone="focus"] { border-color: var(--accent); }
+
+    .stat-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--paper-2); max-width: 320px; }
+    .stat-bar .add { background: var(--muted); }
+    .stat-bar .del { background: var(--accent); }
+
+    .diagram-container { width: 100%; overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+    .diagram-container svg { display: block; width: 100%; }
+    .caption { color: var(--soft); font-size: 0.85rem; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+    th { text-align: left; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); }
+    th, td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td.num { font-family: var(--font-mono); white-space: nowrap; }
+
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem; }
+    .files { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .files li { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.85rem; }
+    .files .path { font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; flex: 1; }
+    .files .delta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--soft); white-space: nowrap; }
+
+    footer { color: var(--soft); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+    @media (max-width: 720px) { .focus-grid { grid-template-columns: 1fr; } }
+    @media print { .diagram-container { overflow-x: visible; } .diagram-container svg { min-width: 0 !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- 1. Header -->
+    <header style="display:flex;flex-direction:column;gap:0.75rem">
+      <p class="eyebrow">PR summary · [repo name]</p>
+      <h1>[PR title]</h1>
+      <div class="meta">
+        <span class="chip" data-tone="focus">[Sẵn sàng merge | Cần sửa | Chưa review | Nháp]</span>
+        <span class="mono">[branch] → [base]</span>
+        <span>[n] commit · [n] file · <span class="mono">+[a] / −[b]</span></span>
+      </div>
+      <!-- Widths are the share of added vs removed lines. -->
+      <div class="stat-bar" role="img" aria-label="[a] dòng thêm, [b] dòng xoá">
+        <span class="add" style="width:[a%]"></span><span class="del" style="width:[b%]"></span>
+      </div>
+    </header>
+
+    <!-- 2. TL;DR -->
+    <section aria-labelledby="tldr-h">
+      <h2 id="tldr-h" class="eyebrow">Trọng tâm</h2>
+      <p class="tldr">[Một câu: PR này làm gì và vì sao nó quan trọng.]</p>
+      <div class="focus-grid">
+        <div class="card"><span class="eyebrow">Vì sao</span><p>[Vấn đề / mục tiêu, trích spec hoặc commit]</p></div>
+        <div class="card" data-tone="focus"><span class="eyebrow">Làm gì</span><p>[Thay đổi cốt lõi, gộp theo ý]</p></div>
+        <div class="card"><span class="eyebrow">Kết quả</span><p>[Người dùng / dev nhận được gì, kèm số đo]</p></div>
+      </div>
+    </section>
+
+    <!-- 3. Overview diagram: paste an inline <svg> built with diagram-design (min-width = viewBox width). -->
+    <section aria-labelledby="overview-h">
+      <h2 id="overview-h" class="eyebrow">Sơ đồ tổng quan</h2>
+      <div class="diagram-container">
+        [<svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-labelledby="overview-title overview-desc">…</svg>]
+      </div>
+      <p class="caption">[Một câu đọc sơ đồ: node accent là phần PR thay đổi.]</p>
+    </section>
+
+    <!-- 4. Data flow: drop this section (and say why in the caption of the overview) when the PR has no flow. -->
+    <section aria-labelledby="flow-h">
+      <h2 id="flow-h" class="eyebrow">Data flow</h2>
+      <div class="diagram-container">
+        [<svg viewBox="0 0 960 360" style="min-width:960px" role="img" aria-labelledby="flow-title flow-desc">…</svg>]
+      </div>
+      <p class="caption">[Luồng đi qua những bước nào, bước nào mới hoặc đổi.]</p>
+    </section>
+
+    <!-- 5. Impact -->
+    <section aria-labelledby="impact-h">
+      <h2 id="impact-h" class="eyebrow">Impact &amp; cải thiện</h2>
+      <table>
+        <thead><tr><th>Khía cạnh</th><th>Trước</th><th>Sau</th><th>Bằng chứng</th></tr></thead>
+        <tbody>
+          <tr><td>[DX / Test / Bundle / a11y / ...]</td><td class="num">[giá trị]</td><td class="num">[giá trị]</td><td><code>[lệnh hoặc file:line]</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Changes by group -->
+    <section aria-labelledby="files-h">
+      <h2 id="files-h" class="eyebrow">Thay đổi theo nhóm</h2>
+      <div class="groups">
+        <div class="card">
+          <span class="eyebrow">[Tên nhóm]</span>
+          <ul class="files">
+            <li><span class="chip" data-tone="quiet">A</span><span class="path">[path/to/file]</span><span class="delta">+[a] −[b]</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Risks & next steps -->
+    <section aria-labelledby="risk-h">
+      <h2 id="risk-h" class="eyebrow">Rủi ro &amp; việc tiếp theo</h2>
+      <table>
+        <thead><tr><th>Mức</th><th>Nội dung</th><th>Vị trí / đề xuất</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip" data-tone="focus">[Cao | TB | Thấp]</span></td><td>[Rủi ro hoặc câu hỏi mở]</td><td><code>[file:line]</code> [đề xuất]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>Sinh bởi skill base-summary-pr · [ngày] · nguồn: <span class="mono">git diff [base]...[branch]</span></footer>
+  </main>
+</body>
+</html>

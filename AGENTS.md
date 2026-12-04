@@ -71,10 +71,10 @@ docs/                   # spec, plan, ADR, quy ước (tiếng Việt)
 ## 6. Quy trình bắt buộc: Spec -> Plan -> Code -> PR
 
 1. **Spec**: tạo `docs/specs/<type>/<name>.md` từ `docs/specs/_template.md`.
-2. **Plan**: tạo `docs/plans/<yyyy-mm-dd>-<name>.md` từ `docs/plans/_template.md`, kèm artifact review (skill `masterui-plan-artifact`).
+2. **Plan**: tạo `docs/plans/<yyyy-mm-dd>-<name>.md` từ `docs/plans/_template.md`, kèm artifact review (skill `base-plan-artifact`).
 3. **Code**: theo skill `masterui-new-component`, `masterui-new-block` hoặc `masterui-new-template`; thêm route preview + mock.
-4. **Verify**: typecheck, lint, test; chụp evidence bằng Playwright (skill `masterui-evidence`).
-5. **PR**: theo skill `masterui-pr-flow`; tự review bằng skill `masterui-pr-review` trước khi yêu cầu người review.
+4. **Verify**: typecheck, lint, test; chụp evidence bằng Playwright (skill `base-evidence`).
+5. **PR**: theo skill `base-pr-flow`; tự review bằng skill `base-pr-review` trước khi yêu cầu người review. Muốn xem PR ảo dạng trực quan thì dùng skill `base-summary-pr`.
 
 Chi tiết xem [docs/workflow.md](docs/workflow.md).
 
@@ -93,6 +93,26 @@ Không sửa nội dung skill ngoài trong `.agents/skills/` (sẽ lệch hash t
 - Sơ đồ trình bày đẹp / để review: dùng skill `diagram-design`, lưu ở `docs/artifacts/diagrams/<name>.html`.
 - `diagram-design` luôn dùng `Font source: system` (không gửi request mạng). Sau `npx skills update` phải kiểm tra lại dòng này trong `style-guide.md`.
 - Không lưu profile brand vào `~/.diagram-design/`; mọi cấu hình skin nằm trong repo.
+
+### Cấu hình skill base-*
+
+Skill `base-*` dùng chung cho mọi dự án; giá trị riêng của MasterUI khai báo ở đây. Skill `masterui-*` là skill nội bộ, chỉ dùng cho dự án này.
+
+| Khoá | Giá trị |
+|------|---------|
+| `base-branch` | `main` |
+| `branch-pattern` | `<feat\|fix\|chore\|docs>/<scope>-<desc>` |
+| `commit` | Conventional Commits, tiếng Anh |
+| `verify` | `npm run typecheck && npm run lint && npm run test` |
+| `e2e` | `npm run test:e2e` |
+| `e2e-dir` | `tests/` |
+| `preview-routes` | `/<type>/<name>`, từng trạng thái ở `/<type>/<name>/<state>` (xem [docs/architecture.md](docs/architecture.md)) |
+| `pr-language` | tiếng Việt |
+| `review-checklist` | [docs/review-checklist.md](docs/review-checklist.md) |
+| `spec-dirs` | `docs/specs`, `docs/plans` |
+| `artifact-dir` | `docs/artifacts` |
+| `pr-summary-dir` | `.pr-summary/` (đã gitignore) |
+| `diagram-skin` | skin mặc định của `diagram-design` (đã chọn giữ nguyên), `Font source: system` |
 
 ## 7. Definition of Done
 

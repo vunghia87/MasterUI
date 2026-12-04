@@ -27,7 +27,7 @@ flowchart TB
 AGENTS.md
 skills-lock.json                 # khoá phiên bản skill ngoài (npx skills)
 .agents/
-  skills/                        # 9 skill nội bộ masterui-* + 24 skill ngoài
+  skills/                        # 5 skill dùng chung base-* + 5 skill nội bộ masterui-* + 24 skill ngoài
   hooks/
     lib.mjs                      # đọc stdin JSON, trả JSON
     guard-rules.mjs              # luật chặn lệnh shell (có unit test)
@@ -36,13 +36,24 @@ skills-lock.json                 # khoá phiên bản skill ngoài (npx skills)
     format-on-edit.mjs           # afterFileEdit: prettier (khi đã cài)
     check-on-stop.mjs            # stop: typecheck + lint, lỗi thì yêu cầu agent sửa tiếp
   sync.mjs                       # kiểm tra frontmatter skill; --mirror cho Cursor bản cũ
-  scripts/publish-canvas.mjs     # copy docs/artifacts/*.canvas.tsx vào thư mục canvases của Cursor desktop
 .cursor/
   rules/00-core.mdc ... 60-docs-spec.mdc
   hooks.json
   mcp.json
 .codex/config.toml
 ```
+
+## Skills dùng chung (`base-*`)
+
+Không chứa giá trị riêng của dự án; đọc lệnh, branch gốc, ngôn ngữ, checklist, thư mục output từ mục "Cấu hình skill base-*" trong `AGENTS.md`. Mang sang dự án khác: copy thư mục `.agents/skills/base-*` và thêm mục cấu hình đó vào `AGENTS.md` của dự án mới.
+
+| Skill | Khi nào dùng |
+|-------|--------------|
+| `base-pr-flow` | Branch, commit, verify, PR, theo dõi CI |
+| `base-pr-review` | Review PR ảo: checklist chung + checklist dự án (`docs/review-checklist.md`) + Bugbot nếu có |
+| `base-summary-pr` | Tóm tắt PR trực quan (HTML): trọng tâm, sơ đồ, data flow, impact; sơ đồ vẽ bằng `diagram-design` |
+| `base-evidence` | Playwright screenshot/video làm bằng chứng |
+| `base-plan-artifact` | Sinh Cursor Canvas để review spec/plan trong Cursor desktop (kèm script `publish-canvas.mjs`) |
 
 ## Skills nội bộ (`masterui-*`)
 
@@ -52,10 +63,6 @@ skills-lock.json                 # khoá phiên bản skill ngoài (npx skills)
 | `masterui-new-block` | Tạo/port block (kể cả từ shadcn.io) vào `src/blocks` |
 | `masterui-new-template` | Xây app-template: mailbox, kanban, code-editor... |
 | `masterui-mock-api` | Mock JSON + `fetcher` (mock/real, delay, lỗi giả lập) |
-| `masterui-plan-artifact` | Sinh Cursor Canvas để review spec/plan trong Cursor desktop |
-| `masterui-pr-flow` | Branch, commit, PR, theo dõi CI |
-| `masterui-pr-review` | Review PR ảo theo checklist dự án |
-| `masterui-evidence` | Playwright screenshot/video làm bằng chứng |
 | `masterui-package-static` | Đóng gói JS/CSS + HTML thuần. **Chỉ chạy khi được gọi tên** (`disable-model-invocation`) |
 
 ## Skills ngoài đã cài
@@ -86,8 +93,8 @@ Cài bằng `npx skills add <repo> -a codex --copy -y -s <skills...>`, khoá tro
 
 | Công cụ | Mục đích | Ghi chú |
 |---------|----------|---------|
-| Cursor Bugbot | Review PR ảo tự động trên GitHub | Bật trong dashboard Cursor; local dùng skill `masterui-pr-review` |
-| Cursor Canvas | Artifact review plan/spec | Skill `masterui-plan-artifact` |
+| Cursor Bugbot | Review PR ảo tự động trên GitHub | Bật trong dashboard Cursor; local dùng skill `review-bugbot` (được `base-pr-review` gọi khi có) |
+| Cursor Canvas | Artifact review plan/spec | Skill `base-plan-artifact` |
 | GitHub CLI (`gh`) | Mở PR, xem CI | Chưa cài trên máy: `winget install GitHub.cli` |
 | `openai/codex-action` | AI review trong GitHub Actions | Phase 3, tuỳ chọn |
 

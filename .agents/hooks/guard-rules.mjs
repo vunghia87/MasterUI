@@ -14,7 +14,7 @@ export function evaluateCommand(command, { currentBranch = '' } = {}) {
       return {
         permission: 'deny',
         user_message: 'Đã chặn push thẳng lên main/master. Hãy tạo branch và mở PR.',
-        agent_message: 'Pushing to a protected branch is not allowed. Create a feature branch and open a PR (skill masterui-pr-flow).',
+        agent_message: 'Pushing to a protected branch is not allowed. Create a feature branch and open a PR (skill base-pr-flow).',
       };
     }
     if (isForce) {

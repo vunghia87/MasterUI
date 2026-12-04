@@ -9,11 +9,11 @@ description: Xây app-template đóng gói hoàn chỉnh (mailbox, kanban, code-
 
 ```
 - [ ] 1. Spec docs/specs/templates/<name>.md đã Approved
-- [ ] 2. Plan docs/plans/<date>-<name>.md + artifact (skill masterui-plan-artifact), chờ duyệt
+- [ ] 2. Plan docs/plans/<date>-<name>.md + artifact (skill base-plan-artifact), chờ duyệt
 - [ ] 3. Mock: mocks/<name>/*.json (skill masterui-mock-api)
 - [ ] 4. types.ts -> hooks/ (data) -> components/ -> <name>.tsx -> index.ts
 - [ ] 5. Preview: default, loading, empty, error, readOnly
-- [ ] 6. Unit test cho hook/logic; e2e luồng chính (skill masterui-evidence)
+- [ ] 6. Unit test cho hook/logic; e2e luồng chính (skill base-evidence)
 - [ ] 7. typecheck, lint, test, test:e2e
 - [ ] 8. Cập nhật catalog + trạng thái spec
 ```
