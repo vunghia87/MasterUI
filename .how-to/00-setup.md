@@ -6,11 +6,11 @@
 
 - [ ] Clone repo, mở bằng Cursor desktop (Canvas chỉ hiển thị trong app desktop).
 - [ ] `npm install`
-- [ ] `npx skills install` (khôi phục skill ngoài theo `skills-lock.json`)
+- [ ] `npx skills install` (khôi phục skill ngoài theo `../skills-lock.json`)
 - [ ] `npm run test:agents` xanh (kiểm tra hook, frontmatter skill, cấu hình MCP)
 - [ ] `npx playwright install chromium` (lần đầu chạy e2e)
 - [ ] Cài GitHub CLI: `winget install GitHub.cli`, mở terminal mới, chạy `gh auth login` và chọn GitHub.com + HTTPS
-- [ ] Cursor Settings > MCP: bật `shadcn`, `context7`, `playwright` (không có lỗi đỏ). Sửa `.cursor/mcp.json` xong thì chạy **Developer: Reload Window**
+- [ ] Cursor Settings > MCP: bật `shadcn`, `context7`, `playwright` (không có lỗi đỏ). Sửa `../.cursor/mcp.json` xong thì chạy **Developer: Reload Window**
 - [ ] (Tuỳ chọn) Bật Bugbot cho repo trong dashboard Cursor để có review tự động trên PR
 - [ ] (Nếu dùng cách thực thi Subagent-driven trên Windows) đảm bảo lệnh `bash` trỏ tới Git Bash, xem mục dưới
 
@@ -32,7 +32,7 @@ Skill `subagent-driven-development` chạy script bằng `bash`. Trên Windows, 
 
 ## Việc người làm trên GitHub (một lần, sau khi có CI)
 
-Sau khi `.github/workflows/` đã lên `main` và chạy ít nhất một lần (để GitHub biết tên check), vào **Settings > Branches** của repo, thêm rule cho `main`:
+Sau khi `../.github/workflows` đã lên `main` và chạy ít nhất một lần (để GitHub biết tên check), vào **Settings > Branches** của repo, thêm rule cho `main`:
 
 - Bắt buộc PR, ít nhất 1 approval, branch phải cập nhật với `main`.
 - Bắt buộc các check `ci`, `commitlint`, `e2e` xanh.

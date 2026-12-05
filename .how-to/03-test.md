@@ -12,9 +12,9 @@
 | Lớp  | Công cụ                          | Vị trí                              | Kiểm tra gì                                                         | Lệnh                                                 |
 | ---- | -------------------------------- | ----------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------- |
 | Unit | Vitest + Testing Library (jsdom) | Cạnh code: `src/**/<name>.test.tsx` | Logic, hook, render theo props, tương tác bàn phím đơn giản         | `npm run test`, chế độ theo dõi `npm run test:watch` |
-| E2E  | Playwright (Chromium)            | `tests/`                            | Luồng chính trên route preview, từng trạng thái, screenshot so sánh | `npm run test:e2e`                                   |
+| E2E  | Playwright (Chromium)            | `../tests`                            | Luồng chính trên route preview, từng trạng thái, screenshot so sánh | `npm run test:e2e`                                   |
 
-Playwright tự bật `npm run dev` ở cổng 5173 (cấu hình `webServer` trong `playwright.config.ts`), không cần mở dev server trước.
+Playwright tự bật `npm run dev` ở cổng 5173 (cấu hình `webServer` trong `../playwright.config.ts`), không cần mở dev server trước.
 
 ## Unit test: TDD
 
@@ -34,7 +34,7 @@ Kết quả nằm ở:
 
 | Thư mục                 | Nội dung                                                | Commit?                       |
 | ----------------------- | ------------------------------------------------------- | ----------------------------- |
-| `test-results/`         | Video `.webm`, ảnh `.png`, trace `.zip` (khi test fail) | Không (gitignore)             |
+| `../test-results`         | Video `.webm`, ảnh `.png`, trace `.zip` (khi test fail) | Không (gitignore)             |
 | `playwright-report/`    | Báo cáo HTML, mở bằng `npx playwright show-report`      | Không, CI upload làm artifact |
 | Snapshot cạnh file test | Ảnh chuẩn để so sánh                                    | Có                            |
 

@@ -18,7 +18,7 @@ TypeScript (strict), React 19, Base UI, Tailwind CSS v4, Vite, Vitest, Playwrigh
 
 The project is built through AI-assisted ("vibe coding") development with Cursor and Codex, following Spec -> Plan -> Code -> Verify -> PR.
 
-- Step-by-step guide for humans (Vietnamese): [docs/how-to/README.md](docs/how-to/README.md)
+- Step-by-step guide for humans (Vietnamese): [docs/how-to/README.md](.howto/README.md)
 - Agent instructions: [AGENTS.md](AGENTS.md)
 - Documentation index: [docs/README.md](docs/README.md)
 - Agent setup (skills, MCP, hooks): [docs/agent-setup.md](docs/agent-setup.md)

@@ -11,7 +11,7 @@
 
 **Agent làm, theo thứ tự:**
 
-1. **Tự review** (`base-pr-review`): chấm diff so với `main` theo checklist chung + [docs/review-checklist.md](../review-checklist.md) (Base UI, không sửa `components/ui`, a11y, theming, đủ trạng thái, mock, evidence, docs). Có Bugbot thì chạy kèm. Sửa hết mục "Bắt buộc sửa".
+1. **Tự review** (`base-pr-review`): chấm diff so với `main` theo checklist chung + [docs/review-checklist.md](../docs/review-checklist.md) (Base UI, không sửa `components/ui`, a11y, theming, đủ trạng thái, mock, evidence, docs). Có Bugbot thì chạy kèm. Sửa hết mục "Bắt buộc sửa".
 2. **Tóm tắt trực quan** (`base-summary-pr`): sinh `.internal/pr-summary/<branch>.html` gồm TL;DR, sơ đồ tổng quan, luồng dữ liệu, impact có số đo, file map, rủi ro. File này không commit.
 3. **Cập nhật trạng thái**: spec `Implemented`, plan `Done`, catalog `review`.
 4. **Menu kết thúc branch** (`finishing-a-development-branch`): agent hỏi bạn chọn 1 trong 3:

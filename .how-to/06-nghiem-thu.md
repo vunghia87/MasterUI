@@ -13,15 +13,15 @@ Tài liệu này gom lại: mỗi bước để lại **sản phẩm gì, ở đ
 | 4. Lịch sử                       | Commit nhỏ theo Conventional Commits            | Branch `feat/...`                                  | Có               | Agent                       |
 | 4. Sổ theo dõi (Subagent-driven) | Task đã xong, quyết định tự đưa ra              | `.superpowers/sdd/<plan>/progress.md`              | Không            | Agent                       |
 | 5. Unit test                     | `*.test.tsx`                                    | Cạnh code                                          | Có               | Agent                       |
-| 5. E2E                           | `*.spec.ts` + snapshot                          | `tests/`                                           | Có               | Agent                       |
-| 5. Evidence                      | Ảnh, video, trace, báo cáo                      | `test-results/`, `playwright-report/`, artifact CI | Không            | Agent / CI                  |
+| 5. E2E                           | `*.spec.ts` + snapshot                          | `../tests`                                           | Có               | Agent                       |
+| 5. Evidence                      | Ảnh, video, trace, báo cáo                      | `../test-results`, `playwright-report/`, artifact CI | Không            | Agent / CI                  |
 | 6. Tự review                     | Kết luận + danh sách vấn đề kèm `file:line`     | Chat / comment PR                                  | Không            | Agent                       |
 | 6. Tóm tắt PR                    | Trang HTML 2 phút                               | `.internal/pr-summary/<branch>.html`               | Không            | Agent                       |
 | 6. PR                            | Mục tiêu, thay đổi, evidence, checklist         | GitHub                                             | -                | Agent                       |
 | 8. Biên bản nghiệm thu           | Bảng AC -> bằng chứng -> kết quả                | Comment trên PR                                    | -                | Người (agent soạn nháp)     |
-| Merge                            | Catalog `done`, spec `Implemented`, plan `Done` | `docs/`                                            | Có               | Agent cập nhật, người merge |
+| Merge                            | Catalog `done`, spec `Implemented`, plan `Done` | `../docs`                                            | Có               | Agent cập nhật, người merge |
 
-File không commit (`.internal/`, `test-results/`, `.superpowers/`) chỉ có trên máy chạy agent. Nếu người nghiệm thu dùng máy khác, nhờ agent đính kèm ảnh vào PR và gửi file HTML tóm tắt qua kênh nội bộ.
+File không commit (`../.internal`, `test-results/`, `.superpowers/`) chỉ có trên máy chạy agent. Nếu người nghiệm thu dùng máy khác, nhờ agent đính kèm ảnh vào PR và gửi file HTML tóm tắt qua kênh nội bộ.
 
 ## Quy trình nghiệm thu
 

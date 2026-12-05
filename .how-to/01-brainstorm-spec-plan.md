@@ -42,7 +42,7 @@ sequenceDiagram
 3. Trả lời từng câu agent hỏi. Không biết thì nói "bạn đề xuất đi", agent sẽ đưa lựa chọn cụ thể kèm lý do.
 4. Khi agent đưa 2-3 hướng tiếp cận, chọn một (hoặc yêu cầu kết hợp).
 
-**Agent làm:** đọc code hiện có, `docs/catalog.md`, spec liên quan; hỏi một câu mỗi lượt; có thể đề nghị mở "visual companion" (tab trình duyệt có mockup) khi cần xem bố cục.
+**Agent làm:** đọc code hiện có, `../docs/catalog.md`, spec liên quan; hỏi một câu mỗi lượt; có thể đề nghị mở "visual companion" (tab trình duyệt có mockup) khi cần xem bố cục.
 
 ## Bước 2: Spec
 
@@ -53,7 +53,7 @@ sequenceDiagram
 | Input người | **Có**: Cổng 1                                         |
 | Đầu ra      | `docs/specs/<components\|blocks\|templates>/<name>.md` |
 
-**Agent làm:** viết spec theo `docs/specs/_template.md` bằng tiếng Việt. Với item lớn, agent nhờ một subagent đọc thử spec ("builder check") và có thể quay lại hỏi bạn thêm **một lượt**.
+**Agent làm:** viết spec theo `../docs/specs/_template.md` bằng tiếng Việt. Với item lớn, agent nhờ một subagent đọc thử spec ("builder check") và có thể quay lại hỏi bạn thêm **một lượt**.
 
 **Người làm (Cổng 1):**
 
@@ -106,7 +106,7 @@ sequenceDiagram
 | Plan, dòng `Trạng thái`              | `Draft` -> `Approved`                 | Người                      | Cổng 2                         |
 |                                      | `Approved` -> `In progress` -> `Done` | Agent                      | Bắt đầu code / mở PR           |
 | Plan, checkbox `- [ ]` từng bước     | `- [x]`                               | Agent                      | Sau khi task xong và test xanh |
-| `docs/catalog.md`                    | `planned` -> `spec`                   | Agent                      | Khi spec được tạo              |
+| `../docs/catalog.md`                    | `planned` -> `spec`                   | Agent                      | Khi spec được tạo              |
 |                                      | `spec` -> `wip` -> `review`           | Agent                      | Bắt đầu code / mở PR           |
 |                                      | `review` -> `done`                    | Agent, sau khi người duyệt | Commit cuối trước khi merge    |
 | Canvas `docs/artifacts/*.canvas.tsx` | Đồng bộ với plan                      | Agent                      | Mỗi khi plan đổi               |

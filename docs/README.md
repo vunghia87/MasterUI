@@ -13,7 +13,7 @@ Toàn bộ tài liệu nằm trong repo và viết bằng tiếng Việt. File m
 | [specs/](specs/)                   | Đặc tả component/block/template                                         |
 | [plans/](plans/)                   | Kế hoạch triển khai theo phase/tính năng                                |
 | [artifacts/](artifacts/)           | Cursor Canvas (`*.canvas.tsx`) để review spec/plan trong Cursor desktop |
-| [how-to/](how-to/README.md)        | Hướng dẫn từng bước cho người (agent không dùng làm nguồn chỉ dẫn)      |
+| [how-to/](../.howto/README.md)        | Hướng dẫn từng bước cho người (agent không dùng làm nguồn chỉ dẫn)      |
 
 ## Lộ trình
 

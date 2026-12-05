@@ -1,6 +1,6 @@
 # Hướng dẫn vibe coding MasterUI (dành cho người)
 
-> Thư mục này chỉ để **người** đọc và làm theo. Agent không dùng nó làm nguồn chỉ dẫn; nguồn chuẩn cho agent là `AGENTS.md`, `.agents/skills/` và các file khác trong `docs/`. Khi quy trình thay đổi, sửa nguồn chuẩn trước rồi mới cập nhật hướng dẫn ở đây.
+> Thư mục này chỉ để **người** đọc và làm theo. Agent không dùng nó làm nguồn chỉ dẫn; nguồn chuẩn cho agent là `../AGENTS.md`, `.agents/skills/` và các file khác trong `docs/`. Khi quy trình thay đổi, sửa nguồn chuẩn trước rồi mới cập nhật hướng dẫn ở đây.
 
 ## Bức tranh tổng thể
 
@@ -58,7 +58,7 @@ flowchart TD
 
 - **Agent tự chọn**: mỗi skill có mô tả "dùng khi nào". Agent đọc yêu cầu và tự kích hoạt skill phù hợp. Bạn không cần nhớ tên skill.
 - **Người chọn**: muốn chắc chắn thì gọi tên trong prompt, ví dụ "dùng skill `base-summary-pr`". Có hai skill **chỉ chạy khi gọi tên**: `masterui-package-static` (đóng gói tĩnh) và các lựa chọn bạn đưa ra ở cổng duyệt (cách thực thi plan, cách kết thúc branch).
-- Thấy agent chọn sai skill (ví dụ lưu spec vào `docs/superpowers/`) thì nhắc lại đường dẫn đúng; quy ước nằm trong `AGENTS.md`.
+- Thấy agent chọn sai skill (ví dụ lưu spec vào `docs/superpowers/`) thì nhắc lại đường dẫn đúng; quy ước nằm trong `../AGENTS.md`.
 
 ## Ai chạy lệnh bash
 

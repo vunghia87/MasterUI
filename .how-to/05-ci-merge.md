@@ -2,7 +2,7 @@
 
 ## Hiện trạng
 
-Đã có `.github/workflows/` (`ci.yml`, `e2e.yml`), PR template và issue template ([Phase 3](../plans/phase-3-ci.md)). Còn hai việc người phải làm: bật branch protection cho `main` (xem [00-setup.md](00-setup.md)) và mở một PR thử để xác nhận các check chặn được merge. Cho tới khi bật branch protection, GitHub vẫn cho merge khi CI đỏ, nên người review phải tự nhìn kết quả check trước khi bấm merge.
+Đã có `../.github/workflows` (`ci.yml`, `e2e.yml`), PR template và issue template ([Phase 3](../plans/phase-3-ci.md)). Còn hai việc người phải làm: bật branch protection cho `main` (xem [00-setup.md](00-setup.md)) và mở một PR thử để xác nhận các check chặn được merge. Cho tới khi bật branch protection, GitHub vẫn cho merge khi CI đỏ, nên người review phải tự nhìn kết quả check trước khi bấm merge.
 
 ## Các workflow
 

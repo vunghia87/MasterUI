@@ -8,7 +8,7 @@ Sau Cổng 2, agent **tự chạy liên tục** từ đầu đến cuối plan, 
 | Input người | Không, trừ khi agent dừng hỏi                                                 |
 | Đầu ra      | Branch `feat/<scope>-<desc>` với các commit nhỏ, code + preview + mock + test |
 
-> Điều kiện trước: app preview (`src/preview/registry.ts`), `src/lib/fetcher.ts` và `mocks/` phải có sẵn (bước 5-6 của [Phase 2](../plans/phase-2-init.md)). Nếu chưa có, hãy làm xong Phase 2 trước, nếu không item đầu tiên sẽ phải tự dựng phần nền này.
+> Điều kiện trước: app preview (`src/preview/registry.ts`), `src/lib/fetcher.ts` và `mocks/` phải có sẵn (bước 5-6 của [Phase 2](../docs/plans/phase-2-init.md)). Nếu chưa có, hãy làm xong Phase 2 trước, nếu không item đầu tiên sẽ phải tự dựng phần nền này.
 
 ## Câu lệnh giao việc
 
